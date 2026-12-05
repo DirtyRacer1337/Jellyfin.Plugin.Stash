@@ -172,7 +172,7 @@ namespace Stash.Providers
                 {
                     ProviderIds = { { Plugin.Instance.Name, actorLink.Id } },
                     Name = actorName,
-                    ImageUrl = actorLink.ImagePath,
+                    ImageUrl = PeoplesImages.DownloadWithAPIKeyHeader ? null : actorLink.ImagePath,
                 };
 
                 result.AddPerson(actor);

@@ -172,7 +172,7 @@ namespace Stash.Providers
                 {
                     ProviderIds = { { Plugin.Instance.Name, actorLink.Id } },
                     Name = actorName,
-                    ImageUrl = actorLink.ImagePath,
+                    ImageUrl = AddAPIKey(actorLink.ImagePath),
                 };
 
                 result.AddPerson(actor);
@@ -335,7 +335,7 @@ namespace Stash.Providers
             result.Add(new RemoteImageInfo
             {
                 Type = ImageType.Primary,
-                Url = sceneData.ImagePath,
+                Url = AddAPIKey(sceneData.ImagePath),
             });
 
             return result;
@@ -428,6 +428,22 @@ namespace Stash.Providers
             });
 
             return result;
+        }
+
+        private static string AddAPIKey(string url)
+        {
+            var apiKey = Plugin.Instance.Configuration.StashAPIKey;
+            if (string.IsNullOrEmpty(apiKey) || !Uri.TryCreate(url, UriKind.Absolute, out var uri))
+            {
+                return url;
+            }
+
+            var builder = new UriBuilder(uri);
+            var query = HttpUtility.ParseQueryString(builder.Query);
+            query["apikey"] = apiKey;
+            builder.Query = query.ToString();
+
+            return builder.Uri.AbsoluteUri;
         }
     }
 }

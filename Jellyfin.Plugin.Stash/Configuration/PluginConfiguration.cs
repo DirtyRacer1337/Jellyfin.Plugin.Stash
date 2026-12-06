@@ -1,4 +1,5 @@
 #if __EMBY__
+using System.ComponentModel;
 using Emby.Web.GenericEdit;
 #else
 using MediaBrowser.Model.Plugins;
@@ -30,6 +31,8 @@ namespace Stash.Configuration
 
             this.AddDisambiguation = false;
 
+            this.LoadPerformerImagesDuringScan = false;
+
             this.TagStyle = TagStyle.Genre;
         }
 
@@ -46,6 +49,12 @@ namespace Stash.Configuration
         public bool UseFullPathToSearch { get; set; }
 
         public bool AddDisambiguation { get; set; }
+
+#if __EMBY__
+        [DisplayName("Load Performer Images With Stash Login")]
+        [Description("Only matters if a Stash API key is set. Adds the key to performer image links, so Emby can load performer images while the Stash login is on. Warning: The key gives full access to Stash. Only enable it if Emby talks to Stash directly, with no proxy in between. A proxy may log the key.")]
+#endif
+        public bool LoadPerformerImagesDuringScan { get; set; }
 
         public TagStyle TagStyle { get; set; }
     }

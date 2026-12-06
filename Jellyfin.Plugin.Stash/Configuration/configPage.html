@@ -17,6 +17,14 @@
                         <label class="inputeLabel inputLabelUnfocused" for="StashAPIKey">Stash API Key</label>
                         <input id="StashAPIKey" name="StashAPIKey" type="password" is="emby-input" />
                     </div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="LoadPerformerImagesDuringScan" name="LoadPerformerImagesDuringScan" type="checkbox" is="emby-checkbox" />
+                            <span>Load Performer Images During Library Scan</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Only matters if a Stash API key is set. With this option, performer images appear right after a library scan. Without it, a performer's image appears once Jellyfin refreshes the person, for example when you open their page.</div>
+                        <div class="fieldDescription checkboxFieldDescription"><strong>Warning:</strong> This puts your Stash API key into the image links, and the key gives full access to Stash. Only enable it if Jellyfin talks to Stash directly, with no proxy in between. A proxy may log the key, and Jellyfin may write it to its log and database when an image fails to load.</div>
+                    </div>
                     <div class="checkboxContainer checkboxContainer-withDescripton">
                         <label class="emby-checkbox-label">
                             <input id="UseFilePath" name="UseFilePath" type="checkbox" is="emby-checkbox" />
@@ -59,6 +67,7 @@
                 ApiClient.getPluginConfiguration(pluginConfig.pluginUniqueId).then(function (config) {
                     $('#StashEndpoint').val(config.StashEndpoint).change();
                     $('#StashAPIKey').val(config.StashAPIKey).change();
+                    $('#LoadPerformerImagesDuringScan').prop('checked', config.LoadPerformerImagesDuringScan);
                     $('#UseFilePath').prop('checked', config.UseFilePath);
                     $('#UseFullPathToSearch').prop('checked', config.UseFullPathToSearch);
                     $('#AddDisambiguation').prop('checked', config.AddDisambiguation);
@@ -73,6 +82,7 @@
                 ApiClient.getPluginConfiguration(pluginConfig.pluginUniqueId).then(function (config) {
                     config.StashEndpoint = $('#StashEndpoint').val();
                     config.StashAPIKey = $('#StashAPIKey').val();
+                    config.LoadPerformerImagesDuringScan = $('#LoadPerformerImagesDuringScan').prop('checked');
                     config.UseFilePath = $('#UseFilePath').prop('checked');
                     config.UseFullPathToSearch = $('#UseFullPathToSearch').prop('checked');
                     config.AddDisambiguation = $('#AddDisambiguation').prop('checked');

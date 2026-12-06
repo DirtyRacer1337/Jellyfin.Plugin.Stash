@@ -20,9 +20,15 @@ namespace Stash.Providers
 {
     public class PeoplesImages : IRemoteImageProvider
     {
+#if __EMBY__
+        public static bool DownloadWithAPIKeyHeader => false;
+#else
+        public static bool DownloadWithAPIKeyHeader => !string.IsNullOrEmpty(Plugin.Instance.Configuration.StashAPIKey) && !Plugin.Instance.Configuration.LoadPerformerImagesDuringScan;
+#endif
+
         public string Name => Plugin.Instance.Name;
 
-        public bool Supports(BaseItem item) => item is Person;
+        public bool Supports(BaseItem item) => item is Person && !DownloadWithAPIKeyHeader;
 
         public IEnumerable<ImageType> GetSupportedImages(BaseItem item)
             => new List<ImageType>
